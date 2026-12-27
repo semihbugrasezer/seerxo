@@ -1,3 +1,9 @@
+# [1.14.0](https://github.com/semihbugrasezer/seerxo/compare/v1.13.3...v1.14.0) (2026-12-27)
+
+### Features
+
+* **cli:** listings for a whole file of products with seerxo batch ([#174](https://github.com/semihbugrasezer/seerxo/issues/174)) ([968f6cf](https://github.com/semihbugrasezer/seerxo/commit/968f6cf1ea748bbde67dd0b28dd3a70c0a39a98b))
+
 ## [1.13.3](https://github.com/semihbugrasezer/seerxo/compare/v1.13.2...v1.13.3) (2026-12-27)
 
 ### Bug Fixes
