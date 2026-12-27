@@ -4,7 +4,12 @@
   "author": {
     "name": "Seerxo"
   },
+  "icon": "./assets/icon.png",
   "homepage": "https://www.seerxo.com",
+  "documentationUrl": "https://www.seerxo.com/docs",
+  "supportUrl": "https://www.seerxo.com/help",
+  "privacyPolicyUrl": "https://www.seerxo.com/privacy",
+  "termsOfServiceUrl": "https://www.seerxo.com/consumer-terms",
   "repository": "https://github.com/semihbugrasezer/seerxo",
   "license": "MIT",
   "keywords": ["etsy", "seo", "mcp", "e-commerce"]
