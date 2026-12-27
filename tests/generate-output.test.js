@@ -42,15 +42,17 @@ describe('seerxo generate', () => {
     printed = '';
   });
 
-  const run = async (...args) => {
+  // Runs all commands at the same time and restores console.log only after the last one.
+  const runAll = async (...commands) => {
     setRuntimeConfig({ email: 'test@example.com', apiKey: 'test.1234567890123456', host });
     console.log = (...parts) => { printed += `${parts.join(' ')}\n`; };
     try {
-      await handleCli(['generate', ...args]);
+      await Promise.all(commands.map((args) => handleCli(['generate', ...args])));
     } finally {
       console.log = originalLog;
     }
   };
+  const run = (...args) => runAll(args);
 
   it('works without a category, which the API requires', async () => {
     await run('--product', 'soy candle');
@@ -67,9 +69,9 @@ describe('seerxo generate', () => {
   });
 
   it('merges only requests that are exactly the same', async () => {
-    await Promise.all([run('--product', 'Soy candle'), run('--product', 'soy candle')]);
+    await runAll(['--product', 'Soy candle'], ['--product', 'soy candle']);
     assert.equal(received.length, 2);
-    await Promise.all([run('--product', 'soy candle'), run('--product', 'soy candle', '--category', 'General')]);
+    await runAll(['--product', 'soy candle'], ['--product', 'soy candle', '--category', 'General']);
     assert.equal(received.length, 3);
   });
 
