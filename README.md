@@ -82,6 +82,17 @@ seerxo keywords --seed "ceramic mug"                                            
 
 (`seerxo audit` works as an alias for `analyze`.)
 
+Many products? Put them in a file, one per line, or in a CSV with a `product` and an optional
+`category` column. You get one CSV with all listings:
+
+```bash
+seerxo batch products.txt --out listings.csv
+```
+
+It costs one credit per listing, tells you how many and asks before it starts, and saves each listing at once.
+In scripts, add `--yes` to start without the question.
+If it stops halfway, run the same command again: saved listings are not paid for twice.
+
 Prefer interactive? Just run `seerxo` and type your product
 (add a category with `|`, e.g. `Boho bedroom wall art set | Wall Art`).
 Add `--json` to any command for machine-readable output.

@@ -26,6 +26,7 @@ tool result without silently adding claims, materials, measurements, or keyword 
 | Intent | MCP tool | CLI fallback | Usage |
 | --- | --- | --- | --- |
 | Create a listing | `generate_etsy_seo` | `seerxo generate` | 1 AI action |
+| Create many listings from a file | — | `seerxo batch products.txt --yes` | 1 AI action each; ask the user first. Prints plain text, not JSON: read the CSV it writes |
 | Check an existing listing | `seerxo_analyze_listing` | `seerxo analyze` | Free |
 | Rewrite weak fields | `seerxo_optimize_listing` | `seerxo optimize` | 1 AI action |
 | Find keyword ideas | `seerxo_suggest_keywords` | `seerxo keywords` | 1 AI action |
