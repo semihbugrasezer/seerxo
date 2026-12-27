@@ -1,3 +1,9 @@
+## [1.15.1](https://github.com/semihbugrasezer/seerxo/compare/v1.15.0...v1.15.1) (2026-12-27)
+
+### Bug Fixes
+
+* **mcp:** product text can be 500 characters long, as the server now accepts ([#177](https://github.com/semihbugrasezer/seerxo/issues/177)) ([efb89df](https://github.com/semihbugrasezer/seerxo/commit/efb89df661fc5e2b1af7cc4d82629b6574c8f826))
+
 # [1.15.0](https://github.com/semihbugrasezer/seerxo/compare/v1.14.0...v1.15.0) (2026-12-27)
 
 ### Features
