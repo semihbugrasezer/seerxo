@@ -17,6 +17,7 @@ import {
   runBatch,
   writtenProducts,
 } from "./src/batch.js";
+import { closestCommand, commandHelp, usageText } from "./src/help.js";
 import { LISTING_TOOLS, MCP_TOOLS } from "./src/mcp/tools.js";
 import {
   formatListing,
@@ -86,6 +87,7 @@ const SUPPORTED_MCP_PROTOCOL_VERSIONS = new Set([
   "2025-03-26",
   "2024-11-05",
 ]);
+const NOT_SIGNED_IN = 'You are not signed in. Run "seerxo login" first.';
 const UNEXPECTED_TOKEN_REGEX = /Unexpected token/;
 const shouldSkipLiveQuota = () => process.env.SEERXO_SKIP_LIVE_QUOTA === "1";
 
@@ -165,7 +167,9 @@ function syncApiKeyState() {
 function printStatus() {
   const keyState = hasValidApiKey
     ? "✔ configured"
-    : `✖ missing or invalid (expected keyId.secret with secret >= ${MIN_API_KEY_SECRET_LENGTH} chars)`;
+    : rawApiKey
+      ? `✖ invalid (expected keyId.secret with secret >= ${MIN_API_KEY_SECRET_LENGTH} chars)`
+      : chalk.red("missing");
 
   console.log(
     "\n" +
@@ -173,7 +177,8 @@ function printStatus() {
       "\n" +
       `  Email : ${userEmail || chalk.red("missing")}\n` +
       `  Host  : ${apiHost || chalk.red("missing")}\n` +
-      `  Key   : ${keyState}\n`,
+      `  Key   : ${keyState}\n` +
+      (userEmail && hasValidApiKey ? "" : `\n${NOT_SIGNED_IN}\n`),
   );
 }
 
@@ -261,10 +266,10 @@ function renderQuotaPanel(
 
 async function fetchQuota() {
   if (!userEmail) {
-    throw new Error('Email is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
   if (!apiKeyHeader || !apiKeySecret) {
-    throw new Error('API key is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
 
   const payload = {};
@@ -453,27 +458,7 @@ export const fetchJson = async (url, options = {}) => {
   return data || {};
 };
 
-const printUsage = () => {
-  console.log(
-    `seerxo ${clientVersion}\n\n` +
-      `Commands:\n` +
-      `  seerxo login [--email you@example.com --host https://api.seerxo.com]\n` +
-      `  seerxo logout\n` +
-      `  seerxo configure [--email you@example.com --api-key keyId.secret --host https://api.seerxo.com]\n` +
-      `  seerxo quota        # show remaining credits\n` +
-      `  seerxo generate --product \"...\" [--category \"...\"] [--json]\n` +
-      `  seerxo batch products.txt [--out listings.csv] [--category \"...\"] [--yes]   # one listing per line of the file\n` +
-      `  seerxo analyze  --title \"...\" [--tags \"a,b,c\" --description \"...\" --product \"...\"] [--json]\n` +
-      `  seerxo optimize --title \"...\" [--tags \"a,b,c\" --description \"...\" --product \"...\"] [--mode full|title_only|description_only|tags_only] [--json]\n` +
-      `  seerxo keywords --seed \"ceramic mug\" [--title \"...\" --tags \"a,b,c\"] [--json]\n` +
-      `  seerxo skill add|remove|path [--project]   # Claude Code skill\n` +
-      `  seerxo update|upgrade   # update CLI to latest\n` +
-      `  seerxo --help           # show this message\n` +
-      `  seerxo --version        # show version\n\n` +
-      `MCP stdio server (Claude/OpenAI):\n` +
-      `  seerxo (no args, non-TTY)      # JSON-RPC only\n`,
-  );
-};
+const printUsage = () => console.log(usageText(clientVersion));
 
 const printCliBanner = () => {
   const width = Math.min(process.stdout.columns || 80, 73);
@@ -781,8 +766,8 @@ const runLoginCommand = async (extraArgs = [], options = {}) => {
           host: resolvedHost,
         });
 
-        console.log(`Login approved. Credentials saved to ${CONFIG_PATH}.`);
-        console.log('You can now run "seerxo" in Claude Desktop.');
+        console.log(`Login approved${poll.email ? ` for ${poll.email}` : ""}. Credentials saved to ${CONFIG_PATH}.`);
+        console.log('Next: seerxo generate --product "what you sell"');
         return;
       }
 
@@ -819,10 +804,10 @@ const pendingGenerations = new Map(); // the same request sent twice at once is 
 
 async function generateEtsySEO(productName, category = "") {
   if (!userEmail) {
-    throw new Error('Email is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
   if (!apiKeyHeader || !apiKeySecret) {
-    throw new Error('API key is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
 
   const payload = {
@@ -899,7 +884,7 @@ async function generateEtsySEO(productName, category = "") {
 // live server-side; tools wrap them 1:1.
 export async function callSeerxoV1(pathname, payload) {
   if (!apiKeyHeader || !apiKeySecret) {
-    throw new Error('API key is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
 
   const { signature, timestamp } = generateSignature(payload);
@@ -1328,9 +1313,17 @@ async function runListingCommand(sub, subArgs) {
 export async function handleCli(subArgs) {
   const sub = normalizeCommandName(subArgs[0]);
 
-  if (!sub || sub === "--help" || sub === "-h" || sub === "help") {
-    printCliBanner();
-    printUsage();
+  const isHelpFlag = (arg) => arg === "--help" || arg === "-h";
+  if (!sub || isHelpFlag(sub) || sub === "help") {
+    const help = sub === "help" && commandHelp(normalizeCommandName(subArgs[1]));
+    if (help) console.log(help);
+    else printUsage();
+    return;
+  }
+
+  // Before any command runs: "logout --help" must not sign anybody out.
+  if (subArgs.slice(1).some(isHelpFlag) && commandHelp(sub)) {
+    console.log(commandHelp(sub));
     return;
   }
 
@@ -1396,7 +1389,10 @@ export async function handleCli(subArgs) {
     return;
   }
 
-  console.error(`[seerxo] Unknown command: ${sub}`);
+  const meant = closestCommand(sub);
+  console.error(
+    `[seerxo] Unknown command: ${sub}${meant ? `. Did you mean "seerxo ${meant}"?` : ""}`,
+  );
   printUsage();
   process.exitCode = 1;
 }
@@ -1579,6 +1575,9 @@ const mcpHandlers = {
       }),
     );
   },
+  ping: async (request) => {
+    console.log(JSON.stringify({ jsonrpc: "2.0", id: request.id, result: {} }));
+  },
   "tools/list": async (request) => {
     console.log(
       JSON.stringify({
@@ -1604,6 +1603,15 @@ async function processMcpMessage(line) {
       : undefined;
     if (handler) {
       await handler(request);
+    } else if (request?.id !== undefined && typeof request.method === "string") {
+      // A request without an answer leaves the client waiting. Notifications have no id and get none.
+      console.log(
+        JSON.stringify({
+          jsonrpc: "2.0",
+          id: request.id,
+          error: { code: -32601, message: `Method not found: ${request.method}` },
+        }),
+      );
     }
   } catch (error) {
     if (

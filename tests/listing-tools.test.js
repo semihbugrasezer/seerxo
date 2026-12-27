@@ -312,7 +312,7 @@ describe('cli listing commands', () => {
     process.exitCode = exitBefore;
 
     assert.ok(!failed);
-    assert.ok(lines.join('\n').includes('seerxo optimize'));
+    assert.match(lines.join('\n'), /Commands:[\s\S]*optimize /);
   });
 
   it('shows normalized backend errors in the interactive prompt', async () => {
