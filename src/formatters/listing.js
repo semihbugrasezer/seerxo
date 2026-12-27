@@ -55,3 +55,34 @@ export function formatKeywordsResult(data) {
     `${rows || 'No suggestions found for this seed.'}`
   );
 }
+
+/** Our markdown answers (written for chat clients) as plain terminal text. */
+export function toTerminalText(markdown, bold = (text) => text) {
+  return markdown
+    .replace(/\[([^\]\n]+)\]\((https?:[^)\s]+)\)/g, '$1: $2')
+    .replace(/^#+ (.+)$/gm, (_, heading) => bold(heading))
+    .replace(/\*\*([^*\n]+)\*\*/g, (_, strong) => bold(strong));
+}
+
+/** A generated listing for the terminal. Sections the API left empty are not shown. */
+export function formatListing(productName, listing, bold = (text) => text) {
+  const list = (value) => (Array.isArray(value) ? value.filter(Boolean) : []);
+  const attributes = Object.entries(listing.suggested_attributes || {})
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}: ${value}`);
+  const tags = list(listing.tags);
+  return [
+    ['Listing for', productName],
+    ['Title', listing.title],
+    ['Description', listing.description],
+    [`Tags (${tags.length})`, tags.join(', ')],
+    ['Other titles to try', list(listing.title_alternatives).join('\n')],
+    ['Etsy attributes', attributes.join('\n')],
+    ['Written for these searches', list(listing.target_keywords).join(', ')],
+    ['Shipping tip', listing.shipping_tip],
+    ['Goes well with', listing.cross_sell],
+  ]
+    .filter(([, body]) => body)
+    .map(([heading, body]) => `${bold(heading)}\n${body}`)
+    .join('\n\n');
+}
