@@ -61,6 +61,11 @@ describe("buildQuotaSummary", () => {
     });
   });
 
+  it("counts purchased credits apart from the monthly allowance", () => {
+    const result = buildQuotaSummary({ limit: 5, remaining: 27, purchased: 25 });
+    assert.deepEqual(result, { headline: "27 credits left", detail: "3/5 used, 25 purchased", tone: "info" });
+  });
+
   it("uses usage.used if usage.current is not provided", () => {
     const result = buildQuotaSummary({ limit: 10, remaining: 3, used: 7 });
     assert.deepEqual(result, {

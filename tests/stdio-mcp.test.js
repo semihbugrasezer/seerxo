@@ -157,7 +157,11 @@ describe('stdio MCP process', () => {
       },
     });
     assert.equal(generated.result.structuredContent.title, generationFixture.data.title);
-    assert.equal(generated.result.structuredContent.tags.length, 13);
+    const { usage, ...listing } = generated.result.structuredContent;
+    assert.deepEqual(listing, generationFixture.data); // nothing the API sent is left out
+    assert.equal(usage.remaining, 9);
+    assert.match(generated.result.content[0].text, /## Other titles to try\nAlt Test/);
+    assert.match(generated.result.content[0].text, /material: Metal/);
 
     const quota = await request({
       jsonrpc: '2.0',
@@ -166,6 +170,7 @@ describe('stdio MCP process', () => {
       params: { name: 'seerxo_quota', arguments: {} },
     });
     assert.equal(quota.result.structuredContent.remaining, 9);
+    assert.match(quota.result.content[0].text, /^9 credits left \(/);
 
     const invalid = await request({
       jsonrpc: '2.0',
@@ -173,7 +178,8 @@ describe('stdio MCP process', () => {
       method: 'tools/call',
       params: { name: 'generate_etsy_seo', arguments: { product_name: 42 } },
     });
-    assert.equal(invalid.error.message, 'Internal JSON-RPC error');
+    assert.equal(invalid.result.isError, true);
+    assert.match(invalid.result.content[0].text, /product_name must be a non-empty string/);
 
     child.stdin.end();
     await new Promise((resolve, reject) => {
