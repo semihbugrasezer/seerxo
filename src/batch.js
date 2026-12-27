@@ -2,8 +2,10 @@
 
 const COLUMNS = ["product", "category", "title", "description", "tags", "alternative_titles"];
 
+const CUT_OFF = "ends in the middle of a listing. Delete that last, incomplete row, then run the command again.";
+
 /** Rows of a CSV file: quotes, quoted line breaks, comma or semicolon (spreadsheets in many countries use it). */
-export function parseCsv(text) {
+export function parseCsv(text, { strict = false } = {}) {
   const source = String(text).replace(/^\uFEFF/, "");
   const firstLine = source.split(/\r?\n/, 1)[0].replace(/"[^"]*"/g, "");
   const separator = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
@@ -29,6 +31,7 @@ export function parseCsv(text) {
       cell = "";
     } else cell += char;
   }
+  if (quoted && strict) throw new Error(CUT_OFF);
   if (cell || row.length) rows.push([...row, cell]);
   return rows.filter((cells) => cells.some((value) => value.trim()));
 }
@@ -79,8 +82,9 @@ export const listingLine = ({ product, category }, listing) =>
 /** Products that an earlier run already wrote. Throws when the file is something else, so that it is not added to. */
 export function writtenProducts(text) {
   if (!String(text).trim()) return new Set();
-  const [header, ...rows] = parseCsv(text);
+  const [header, ...rows] = parseCsv(text, { strict: true });
   if (header.join() !== COLUMNS.join()) throw new Error("is not a file that seerxo batch wrote. Choose another name with --out.");
+  if (rows.some((cells) => cells.length !== COLUMNS.length)) throw new Error(CUT_OFF);
   return new Set(rows.map((cells) => cells[0]));
 }
 

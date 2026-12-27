@@ -26,6 +26,8 @@ test("a written listing can be read again, and other files are refused", () => {
   assert.deepEqual(parseCsv(file)[1], [item.product, "Kitchen", "Mug", listing.description, "a b,c d", "X | Y"]);
   assert.deepEqual([...writtenProducts(file)], [item.product]);
   assert.equal(writtenProducts("").size, 0);
+  for (const cut of [30, 4]) assert.throws(() => writtenProducts(file.slice(0, CSV_HEADER.length + cut)), /middle of a listing/);
+  assert.throws(() => writtenProducts(file.slice(0, -20)), /middle of a listing/);
   assert.throws(() => writtenProducts("name,price\nmug,3\n"), /not a file/);
 });
 
