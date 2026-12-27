@@ -1,3 +1,9 @@
+## [1.13.3](https://github.com/semihbugrasezer/seerxo/compare/v1.13.2...v1.13.3) (2026-12-27)
+
+### Bug Fixes
+
+* **cli:** generate without a category and print a listing that can be copied ([#172](https://github.com/semihbugrasezer/seerxo/issues/172)) ([7216b20](https://github.com/semihbugrasezer/seerxo/commit/7216b20ce9a158a1f803be7683bed8fa87c7b68f))
+
 ## [1.13.2](https://github.com/semihbugrasezer/seerxo/compare/v1.13.1...v1.13.2) (2026-11-03)
 
 
