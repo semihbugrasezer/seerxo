@@ -9,6 +9,7 @@ const LISTING = {
   title_alternatives: ['Lavender Cedar Candle in Amber Jar'],
   description: `${'A long first paragraph. '.repeat(12).trim()}\n\nSecond paragraph.`,
   tags: ['lavender candle', 'cedar candle'],
+  features: ['Calm evening scent'],
   target_keywords: ['lavender soy candle'],
   cross_sell: '',
   suggested_attributes: { material: 'Soy wax', color: '' },
@@ -65,6 +66,13 @@ describe('seerxo generate', () => {
     assert.match(printed, /Amber Jar 1[\s\S]*Amber Jar 2/);
   });
 
+  it('merges only requests that are exactly the same', async () => {
+    await Promise.all([run('--product', 'Soy candle'), run('--product', 'soy candle')]);
+    assert.equal(received.length, 2);
+    await Promise.all([run('--product', 'soy candle'), run('--product', 'soy candle', '--category', 'General')]);
+    assert.equal(received.length, 3);
+  });
+
   it('prints text that can be copied as it is, with the extras and the credits', async () => {
     await run('--product', 'soy candle');
     assert.ok(printed.includes(LISTING.description));
@@ -78,6 +86,7 @@ describe('formatListing', () => {
   it('leaves out what the API did not fill in', () => {
     const text = formatListing('candle', LISTING);
     assert.match(text, /material: Soy wax/);
+    assert.match(text, /Selling points\nCalm evening scent/);
     assert.ok(!/color|Goes well with/.test(text));
     assert.ok(!/undefined|null/.test(formatListing('candle', { title: 'T', description: 'D', tags: [] })));
   });
@@ -85,6 +94,6 @@ describe('formatListing', () => {
 
 describe('toTerminalText', () => {
   it('turns our markdown into plain text', () => {
-    assert.equal(toTerminalText('# Title\n**Score: 61** — [source](https://help.etsy.com/a)'), 'Title\nScore: 61 — source: https://help.etsy.com/a');
+    assert.equal(toTerminalText('# Title\n> Note\n**Score: 61** — [source](https://help.etsy.com/a)'), 'Title\nNote\nScore: 61 — source: https://help.etsy.com/a');
   });
 });

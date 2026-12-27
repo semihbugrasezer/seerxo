@@ -813,19 +813,18 @@ async function generateEtsySEO(productName, category = "") {
     throw new Error('API key is not set. Run "seerxo configure" first.');
   }
 
-  const cacheKey = `${productName.trim().toLowerCase()}|${(category || "").trim().toLowerCase()}`;
+  const payload = {
+    product_name: productName,
+    category: category?.trim() || "General", // the API refuses an empty category
+    email: userEmail,
+  };
+  const cacheKey = JSON.stringify([getGenerateEndpoint(), apiKeyHeader, payload]);
   if (pendingGenerations.has(cacheKey)) {
     return await pendingGenerations.get(cacheKey);
   }
 
   const promise = (async () => {
     try {
-      const payload = {
-        product_name: productName,
-        category: category?.trim() || "General", // the API refuses an empty category
-        email: userEmail,
-      };
-
       const { signature, timestamp } = generateSignature(payload);
 
       const data = await fetchJson(getGenerateEndpoint(), {

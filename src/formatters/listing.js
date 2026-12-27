@@ -60,6 +60,7 @@ export function formatKeywordsResult(data) {
 export function toTerminalText(markdown, bold = (text) => text) {
   return markdown
     .replace(/\[([^\]\n]+)\]\((https?:[^)\s]+)\)/g, '$1: $2')
+    .replace(/^> /gm, '')
     .replace(/^#+ (.+)$/gm, (_, heading) => bold(heading))
     .replace(/\*\*([^*\n]+)\*\*/g, (_, strong) => bold(strong));
 }
@@ -77,6 +78,7 @@ export function formatListing(productName, listing, bold = (text) => text) {
     ['Description', listing.description],
     [`Tags (${tags.length})`, tags.join(', ')],
     ['Other titles to try', list(listing.title_alternatives).join('\n')],
+    ['Selling points', list(listing.features).join('\n')],
     ['Etsy attributes', attributes.join('\n')],
     ['Written for these searches', list(listing.target_keywords).join(', ')],
     ['Shipping tip', listing.shipping_tip],
