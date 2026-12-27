@@ -80,8 +80,8 @@ describe("startInteractiveShell", () => {
     await startInteractiveShell();
 
     const allLogs = logs.join("\\n");
-    assert.match(allLogs, /Commands/);
-    assert.match(allLogs, /Bye 👋/);
+    assert.match(allLogs, /Show these commands/);
+    assert.match(allLogs, /Bye\./);
   });
 
   it("advises using flags for analyze command and exits on exit", async () => {
@@ -94,7 +94,7 @@ describe("startInteractiveShell", () => {
       allLogs,
       /takes flags, so run it from your shell instead of this prompt/,
     );
-    assert.match(allLogs, /Bye 👋/);
+    assert.match(allLogs, /Bye\./);
   });
 
   it("handles empty input and continues", async () => {
@@ -103,7 +103,7 @@ describe("startInteractiveShell", () => {
     await startInteractiveShell();
 
     const allLogs = logs.join("\\n");
-    assert.match(allLogs, /Bye 👋/);
+    assert.match(allLogs, /Bye\./);
   });
 
   it("handles clear command", async () => {
@@ -112,7 +112,7 @@ describe("startInteractiveShell", () => {
     await startInteractiveShell();
 
     const allLogs = logs.join("\\n");
-    assert.match(allLogs, /Bye 👋/);
+    assert.match(allLogs, /Bye\./);
 
     // clear outputs escape sequences via process.stdout.write
     const allWrites = writes.join("");

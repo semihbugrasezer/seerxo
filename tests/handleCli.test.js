@@ -33,25 +33,11 @@ test("handleCli", async (t) => {
       await handleCli(["nonexistent-command"]);
 
       assert.strictEqual(process.exitCode, 1, "process.exitCode should be 1");
-      assert.strictEqual(
-        errorLogs.length,
-        1,
-        "console.error should be called once",
-      );
       assert.match(
-        errorLogs[0],
-        /\[seerxo\] Unknown command: nonexistent-command/,
-        "should log unknown command error",
+        errorLogs.join("\n"),
+        /\[seerxo\] Unknown command: nonexistent-command[\s\S]*seerxo --help/,
       );
-      assert.ok(
-        logLogs.length > 0,
-        "printUsage should log something to console",
-      );
-      assert.match(
-        logLogs[0],
-        /Commands:/,
-        "should print usage with Commands list",
-      );
+      assert.deepEqual(logLogs, [], "stdout stays empty, so a script does not read help as a result");
     },
   );
 });
