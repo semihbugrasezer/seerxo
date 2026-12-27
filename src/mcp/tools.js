@@ -121,7 +121,7 @@ const GENERATE_TOOL = {
     properties: {
       product_name: {
         type: 'string',
-        description: 'What the product is, with every detail the seller gave, e.g. "ceramic coffee mug, stoneware, speckled cream glaze, 12oz, for tea lovers". At most 200 characters.',
+        description: 'What the product is, with every detail the seller gave, e.g. "ceramic coffee mug, stoneware, speckled cream glaze, 12oz, for tea lovers". At most 500 characters.',
       },
       category: {
         type: 'string',
