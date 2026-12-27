@@ -1,104 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Seerxo — generate, score, and fix Etsy listings">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0b10"/>
-      <stop offset="0.5" stop-color="#141020"/>
-      <stop offset="1" stop-color="#1e1230"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a78bfa"/>
-      <stop offset="0.55" stop-color="#e879f9"/>
-      <stop offset="1" stop-color="#fbbf24"/>
-    </linearGradient>
-    <linearGradient id="brandSpark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C084FC"/>
-      <stop offset="100%" stop-color="#4C1D95"/>
-    </linearGradient>
-    <linearGradient id="scorebar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#f59e0b"/>
-      <stop offset="1" stop-color="#34d399"/>
-    </linearGradient>
-    <radialGradient id="glowR" cx="0.85" cy="0.15" r="0.75">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.32"/>
-      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowL" cx="0.08" cy="0.95" r="0.65">
-      <stop offset="0" stop-color="#e879f9" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#e879f9" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
-    </pattern>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="6"/>
-    </filter>
-  </defs>
-
-  <!-- backdrop -->
-  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
-  <rect width="1200" height="300" rx="18" fill="url(#grid)"/>
-  <rect width="1200" height="300" rx="18" fill="url(#glowR)"/>
-  <rect width="1200" height="300" rx="18" fill="url(#glowL)"/>
-  <rect x="0.5" y="0.5" width="1199" height="299" rx="17.5" fill="none" stroke="#a78bfa" stroke-opacity="0.22"/>
-
-  <!-- sparkles -->
-  <g fill="#e879f9" opacity="0.85">
-    <path d="M652 52 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z"/>
-  </g>
-  <g fill="#a78bfa" opacity="0.55">
-    <path d="M612 236 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
-  </g>
-  <g fill="#fbbf24" opacity="0.5">
-    <path d="M1148 236 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
-  </g>
-
-  <!-- brand mark -->
-  <g transform="translate(64 58) scale(2.4166667)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" stroke="url(#brandSpark)" stroke-width="2"/>
-    <path d="M20 2v4" stroke="#C084FC" stroke-width="2"/>
-    <path d="M22 4h-4" stroke="#C084FC" stroke-width="2"/>
-    <circle cx="4" cy="20" r="2" stroke="#C084FC" stroke-width="2"/>
-  </g>
-
-  <!-- wordmark + copy -->
-  <text x="140" y="102" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="800" fill="#fafafa" letter-spacing="-1.2">Seerxo</text>
-  <text x="141" y="126" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" letter-spacing="4.5" fill="#8b8b96">ETSY LISTING INTELLIGENCE</text>
-
-  <text x="64" y="180" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#f4f4f5">Generate, <tspan fill="url(#accent)">score</tspan>, and fix Etsy listings</text>
-  <text x="64" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" fill="#a1a1aa">Front-loaded titles · all 13 tags · explainable SEO score · guided rewrites</text>
-
-  <!-- channel chips -->
-  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">
-    <rect x="64" y="232" width="52" height="26" rx="13" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.35"/>
-    <text x="90" y="249" fill="#c4b5fd" text-anchor="middle">CLI</text>
-    <rect x="124" y="232" width="56" height="26" rx="13" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.35"/>
-    <text x="152" y="249" fill="#c4b5fd" text-anchor="middle">MCP</text>
-    <rect x="188" y="232" width="90" height="26" rx="13" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.35"/>
-    <text x="233" y="249" fill="#c4b5fd" text-anchor="middle">Claude skill</text>
-    <rect x="286" y="232" width="56" height="26" rx="13" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.35"/>
-    <text x="314" y="249" fill="#c4b5fd" text-anchor="middle">Web</text>
-    <rect x="350" y="232" width="52" height="26" rx="13" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.35"/>
-    <text x="376" y="249" fill="#c4b5fd" text-anchor="middle">API</text>
-  </g>
-
-  <!-- terminal card -->
-  <g>
-    <rect x="712" y="54" width="424" height="164" rx="14" fill="#09090b" filter="url(#soft)" opacity="0.6"/>
-    <rect x="708" y="50" width="424" height="164" rx="14" fill="#0c0c11" stroke="#3f3f46" stroke-width="1"/>
-    <circle cx="732" cy="74" r="5" fill="#f87171"/>
-    <circle cx="750" cy="74" r="5" fill="#fbbf24"/>
-    <circle cx="768" cy="74" r="5" fill="#34d399"/>
-    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14">
-      <text x="730" y="108"><tspan fill="#71717a">$ </tspan><tspan fill="#e4e4e7">seerxo analyze --title </tspan><tspan fill="#a78bfa">"Minimalist Mug"</tspan></text>
-      <text x="730" y="134"><tspan fill="#71717a">  SEO Score </tspan><tspan fill="#fbbf24" font-weight="700">62</tspan><tspan fill="#71717a"> → </tspan><tspan fill="#34d399" font-weight="700">88</tspan><tspan fill="#71717a">  ·  4 fixes applied</tspan></text>
-    </g>
-    <!-- before/after bar -->
-    <rect x="730" y="150" width="380" height="8" rx="4" fill="#27272a"/>
-    <rect x="730" y="150" width="334" height="8" rx="4" fill="url(#scorebar)"/>
-    <circle cx="965" cy="154" r="6" fill="#fbbf24" stroke="#0c0c11" stroke-width="2"/>
-    <circle cx="1064" cy="154" r="6" fill="#34d399" stroke="#0c0c11" stroke-width="2"/>
-    <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14">
-      <text x="730" y="192"><tspan fill="#71717a">$ </tspan><tspan fill="#e4e4e7">seerxo optimize --title </tspan><tspan fill="#a78bfa">"..."</tspan><tspan fill="#34d399"> ✓</tspan></text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Seerxo: Etsy titles, descriptions and tags, written for you">
+  <rect width="1200" height="300" rx="16" fill="#0e1111"/>
+  <g transform="translate(60 54) scale(1.75)"><g fill="#5fcfa8" fill-rule="evenodd"><path d="M11.5 2.5H28.5V9L22.5 15H11.5A6.25 6.25 0 0 1 11.5 2.5ZM11.7 6.25a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/><path d="M11.5 2.5H28.5V9L22.5 15H11.5A6.25 6.25 0 0 1 11.5 2.5ZM11.7 6.25a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" transform="rotate(180 16 16)"/></g></g>
+  <text x="130" y="96" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#f1f3f3">Seerxo</text>
+  <text font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="37" font-weight="700" letter-spacing="-1" fill="#f1f3f3"><tspan x="60" y="172">Etsy titles, descriptions</tspan><tspan x="60" y="216">and tags, written for you</tspan></text>
+  <text x="60" y="252" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#a8afaf">On the web, in Claude and on the command line</text>
+  <rect x="640.5" y="54.5" width="500" height="192" rx="12" fill="#14191a" stroke="#2a3132"/>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14.5">
+    <text x="666" y="92" fill="#f1f3f3"><tspan fill="#7d8787">$ </tspan>seerxo generate --product "ceramic mug, 12oz"</text>
+    <text xml:space="preserve" x="666" y="130" fill="#7d8787">Title        <tspan fill="#f1f3f3">within 140 characters</tspan></text>
+    <text xml:space="preserve" x="666" y="156" fill="#7d8787">Description  <tspan fill="#f1f3f3">only what you told us</tspan></text>
+    <text xml:space="preserve" x="666" y="182" fill="#7d8787">Tags         <tspan fill="#f1f3f3">13 of 13</tspan></text>
+    <text x="666" y="220" fill="#5fcfa8">Ready to copy into Etsy</text>
   </g>
 </svg>

@@ -1,70 +1,57 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Seerxo — Etsy SEO in seconds" width="100%" />
+<img src="assets/banner.svg" alt="Seerxo: Etsy titles, descriptions and tags, written for you" width="100%" />
 
 <br/><br/>
 
-[![npm](https://img.shields.io/npm/v/seerxo?color=a78bfa&label=npm)](https://www.npmjs.com/package/seerxo)
-[![npm downloads](https://img.shields.io/npm/dw/seerxo?logo=npm)](https://www.npmjs.com/package/seerxo)
-[![MCP](https://img.shields.io/badge/MCP-Compatible-blue)](https://modelcontextprotocol.io)
+[![npm](https://img.shields.io/npm/v/seerxo?color=0f7a5a&label=npm)](https://www.npmjs.com/package/seerxo)
+[![npm downloads](https://img.shields.io/npm/dw/seerxo?color=0f7a5a&label=downloads)](https://www.npmjs.com/package/seerxo)
 [![LightNow MCP capabilities](https://lightnow.ai/badge/io.github.semihbugrasezer/seerxo)](https://lightnow.ai/servers/io.github.semihbugrasezer/seerxo)
 [![Seerxo MCP Market Safety Grade](https://mcp.market/badge/semihbugrasezer-seerxo.svg)](https://mcp.market/server/semihbugrasezer-seerxo)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub stars](https://img.shields.io/github/stars/semihbugrasezer/seerxo?style=social)](https://github.com/semihbugrasezer/seerxo)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0f7a5a.svg)](LICENSE)
 
-### Type what you sell. Get the whole listing.
+**Describe your product once. Get an Etsy title, a description and 13 tags, ready to paste.**<br/>
+Already selling? Score a listing, see what is weak, and fix it.
 
-Front-loaded SEO title (+ A/B variants) · hook-first description · all **13 tags** ·
-Etsy attributes — generated in seconds, ready to paste.
-Then keep improving: **score**, **fix**, and **keyword-mine** existing listings from the same CLI, MCP server, and Claude Code skill.
-
-**[Try it free →](https://www.seerxo.com)**&ensp;·&ensp;[Quick start](#-quick-start)&ensp;·&ensp;[Sample output](#-see-it-work)
+**[Try it on the web](https://www.seerxo.com)** · [Quick start](#quick-start) · [Claude](#claude-desktop-mcp) · [Docs](https://www.seerxo.com/docs)
 
 </div>
 
 ---
 
-## ⚡ See it work
-
-**You type:**
+## See it work
 
 ```bash
 seerxo generate --product "handmade ceramic coffee mug, speckled glaze, 12oz"
 ```
 
-**You get:**
-
 ```
 Title
-Ceramic Coffee Mug, Speckled Glaze Stoneware Cup, 12oz
+Handmade Ceramic Coffee Mug, Speckled Glaze, 12oz
 
 Description
-This handmade ceramic coffee mug has a speckled glaze and holds 12oz, enough for
-a full morning coffee. …
+This handmade ceramic coffee mug has a speckled glaze and holds 12oz. Its handmade
+character and speckled finish bring a quiet, cozy feel to a coffee or tea break. …
 
 Tags (13)
-pottery mug, speckled mug, coffee lover gift, handmade tea cup, …
-
-Other titles to try · Etsy attributes · Written for these searches · Shipping tip · Goes well with
+ceramic drinkware, handmade pottery, cozy coffee cup, everyday mug, …
 ```
 
-The wording differs on every run. Text is printed without borders, so you can copy it straight into Etsy.
+The wording differs on every run. The more you tell it (material, size, color, who it is for),
+the better the listing. Read it before you publish: you know the product, Seerxo only knows what you wrote.
 
-Every field respects Etsy's rules out of the box: title ≤140 chars, exactly 13 tags,
-each tag ≤20 chars, lowercase, no duplicates.
-
-## 🧰 Use it where you already work
+## Use it where you already work
 
 | Channel | Best for | Get started |
 |---|---|---|
-| 🖥️ **CLI** | Terminal lovers, scripts, batch work | `npm i -g seerxo` |
-| 🤖 **Claude Desktop (MCP)** | "Generate a listing" mid-conversation | [Setup ↓](#claude-desktop-mcp) |
-| 🧑‍💻 **Claude Code skill** | Listings without leaving your editor | `seerxo skill add` |
-| 🌐 **[Web app](https://www.seerxo.com)** | Zero install + free [Listing Readiness check](https://www.seerxo.com/audit) | Open and type |
+| **CLI** | Scripts and many products at once | `npm i -g seerxo` |
+| **Claude Desktop (MCP)** | Asking for a listing in a chat | [Setup ↓](#claude-desktop-mcp) |
+| **Claude Code skill** | Listings without leaving your editor | `seerxo skill add` |
+| **[Web app](https://www.seerxo.com)** | Zero install + free [Listing Readiness check](https://www.seerxo.com/audit) | Open and type |
 
 One account, one credit pool — every channel shares it.
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 npm install -g seerxo
@@ -98,7 +85,7 @@ Prefer interactive? Just run `seerxo` and type your product
 Add `--json` to any command for machine-readable output.
 
 <details id="claude-desktop-mcp">
-<summary><b>🤖 Claude Desktop (MCP) setup</b></summary>
+<summary><b>Claude Desktop (MCP) setup</b></summary>
 <br/>
 
 1. Install the CLI and sign in (`seerxo login`) as above.
@@ -126,7 +113,7 @@ Add `--json` to any command for machine-readable output.
 </details>
 
 <details>
-<summary><b>🧑‍💻 Claude Code skill setup</b></summary>
+<summary><b>Claude Code skill setup</b></summary>
 <br/>
 
 The repository is also a Claude Code plugin marketplace. Install the skill and the
@@ -158,7 +145,7 @@ Remove anytime with `seerxo skill remove`. No global install? `npx seerxo skill 
 </details>
 
 <details>
-<summary><b>🔑 Already have an API key?</b></summary>
+<summary><b>Already have an API key?</b></summary>
 <br/>
 
 ```bash
@@ -169,22 +156,22 @@ Check state anytime with `seerxo status`; sign out with `seerxo logout`.
 
 </details>
 
-## 📦 What you get
+## What you get
 
 | Field | Details |
 |---|---|
-| **Title** | ≤140 chars, primary keywords front-loaded for Etsy search |
-| **A/B titles** | Alternative titles for split-testing |
-| **Description** | Hook-first opening, features, usage scenarios, call-to-action |
-| **13 tags** | Each ≤20 chars, lowercase, deduplicated, broad + specific mix |
-| **Attributes** | Occasion, style, color, material, recipient — Etsy's filter dropdowns |
+| **Title** | At most 140 characters, starting with what the item is |
+| **Other titles** | Up to 2 more to choose from |
+| **Description** | Short paragraphs in plain text, from the details you gave |
+| **13 tags** | Each at most 20 characters, lowercase, no duplicates |
+| **Attributes** | Occasion, style, color, material and recipient, when your text says them |
 | **Extras** | Target keywords, shipping tip, cross-sell suggestion |
 
-> 💡 **Tip:** you can paste an Etsy listing URL that contains a title slug
+> **Tip:** you can paste an Etsy listing URL that contains a title slug
 > (`etsy.com/listing/123/boho-macrame-wall-hanging`) — the product name is derived
 > from it. Bare links without a slug can't be read; paste the listing title instead.
 
-## 💳 Pricing
+## Pricing
 
 | | Free | Premium |
 |---|---|---|
@@ -193,7 +180,7 @@ Check state anytime with `seerxo status`; sign out with `seerxo logout`.
 
 Both plans include every channel — CLI, Claude Desktop, Claude Code skill, and the web app.
 
-## 🤝 Support
+## Support
 
 [GitHub Issues](https://github.com/semihbugrasezer/seerxo/issues) ·
 [info@seerxo.com](mailto:info@seerxo.com) · [seerxo.com](https://www.seerxo.com)
@@ -201,7 +188,7 @@ Both plans include every channel — CLI, Claude Desktop, Claude Code skill, and
 > The npm package is **`seerxo`** — the old `seerxo-mcp` package is deprecated
 > (the `seerxo-mcp` *binary* still ships inside `seerxo` for Claude Desktop).
 
-## 📝 License
+## License
 
 MIT — see [LICENSE](LICENSE).
 
@@ -209,8 +196,6 @@ MIT — see [LICENSE](LICENSE).
 
 <div align="center">
 
-**Built for Etsy sellers by [Seerxo](https://www.seerxo.com)**
-
-⭐ Star the repo if it saves you listing time — it helps other sellers find it.
+Seerxo is an independent product and is not affiliated with, endorsed by, or sponsored by Etsy, Inc.
 
 </div>
