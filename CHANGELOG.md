@@ -1,3 +1,9 @@
+# [1.15.0](https://github.com/semihbugrasezer/seerxo/compare/v1.14.0...v1.15.0) (2026-12-27)
+
+### Features
+
+* **mcp:** give the assistant the whole listing and readable errors ([#175](https://github.com/semihbugrasezer/seerxo/issues/175)) ([8fd1b9c](https://github.com/semihbugrasezer/seerxo/commit/8fd1b9c54b741808f7411b99b7d38636e1a390b9))
+
 # [1.14.0](https://github.com/semihbugrasezer/seerxo/compare/v1.13.3...v1.14.0) (2026-12-27)
 
 ### Features
