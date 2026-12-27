@@ -1,0 +1,6 @@
+{
+  "name": "npm",
+  "version": "12.2.3",
+  "private": true,
+  "description": "Empty stand-in for the npm copy that @semantic-release/npm bundles. Without it the release uses the npm that comes with Node on the runner. Remove when npm ships fixed bundled packages."
+}
