@@ -1,0 +1,14 @@
+{
+  "name": "seerxo-marketplace",
+  "description": "Seerxo plugins for Etsy sellers using Claude Code.",
+  "owner": {
+    "name": "Seerxo"
+  },
+  "plugins": [
+    {
+      "name": "seerxo",
+      "source": "./",
+      "description": "Generate, audit, optimize, and research Etsy listings with Seerxo in Claude Code."
+    }
+  ]
+}

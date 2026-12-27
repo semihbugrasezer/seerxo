@@ -129,7 +129,15 @@ Add `--json` to any command for machine-readable output.
 <summary><b>🧑‍💻 Claude Code skill setup</b></summary>
 <br/>
 
-The repository is also a Claude Code plugin. To test it directly from a clone:
+The repository is also a Claude Code plugin marketplace. Install the skill and the
+remote MCP server together:
+
+```bash
+claude plugin marketplace add semihbugrasezer/seerxo
+claude plugin install seerxo@seerxo-marketplace
+```
+
+To test the plugin directly from a clone:
 
 ```bash
 claude plugin validate .
