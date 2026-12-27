@@ -759,6 +759,9 @@ const runLoginCommand = async (extraArgs = [], options = {}) => {
       openUrlInBrowser(safeApprovalUrl);
     }
 
+    if (/^[0-9A-Z-]{4,12}$/.test(data.userCode || "")) {
+      console.log(`The page shows this code: ${chalk.bold(data.userCode)}\n`);
+    }
     console.log("Waiting for approval...\n");
 
     while (Date.now() < deadline) {

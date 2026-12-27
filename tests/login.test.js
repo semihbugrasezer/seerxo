@@ -42,6 +42,7 @@ describe('CLI login polling', () => {
         res.end(JSON.stringify({
           requestId: 'login-success',
           pollToken: 'poll-secret',
+          userCode: '4B02-DF64',
           approvalUrl: `${baseUrl}/approve`,
           expiresAt: new Date(Date.now() + 5000).toISOString(),
         }));
@@ -76,6 +77,7 @@ describe('CLI login polling', () => {
         SEERXO_DISABLE_BROWSER: '1',
       });
 
+      assert.match(result.stdout, /The page shows this code: .*4B02-DF64/);
       assert.equal(result.code, 0, result.stderr);
       assert.match(result.stdout, /Login approved/);
       const saved = JSON.parse(await readFile(path.join(configDir, 'config.json'), 'utf8'));
