@@ -89,7 +89,8 @@ Many products? Put them in a file, one per line, or in a CSV with a `product` an
 seerxo batch products.txt --out listings.csv
 ```
 
-It costs one credit per listing, tells you how many before it starts, and saves each listing at once.
+It costs one credit per listing, tells you how many and asks before it starts, and saves each listing at once.
+In scripts, add `--yes` to start without the question.
 If it stops halfway, run the same command again: saved listings are not paid for twice.
 
 Prefer interactive? Just run `seerxo` and type your product

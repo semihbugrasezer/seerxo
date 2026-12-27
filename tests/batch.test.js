@@ -58,6 +58,9 @@ test("seerxo batch writes the file, stops without credits and pays only for the 
     req.on("end", () => {
       const reply = (status, data) => { res.writeHead(status, { "Content-Type": "application/json" }); res.end(JSON.stringify(data)); };
       if (req.url === "/mcp/quota") return reply(200, { success: true, quota: { remaining: credits } });
+      if (req.method !== "POST" || req.url !== "/v1/generate" || !req.headers["x-mcp-signature"] || !req.headers["x-mcp-api-key"]) {
+        return reply(401, { success: false, error: "Unauthorized" });
+      }
       const { product_name: product } = JSON.parse(body);
       if (credits === 0) return reply(429, { success: false, error: "Monthly quota exceeded" });
       credits -= 1;
@@ -99,6 +102,7 @@ test("seerxo batch writes the file, stops without credits and pays only for the 
   assert.deepEqual(parseCsv(file).slice(1).map((row) => row[2]), ["Title of soy candle", "Title of oak tray", "Title of silver ring"]);
 
   assert.match((await seerxo("products.txt")).stdout, /Nothing to do/);
+  assert.match((await seerxo("products.txt", "--yes", "--out")).stderr, /needs a file name/);
   assert.match((await seerxo("missing.txt")).stderr, /File not found/);
   assert.match((await seerxo("products.txt", "--out", "products.txt")).stderr, /another file/);
 });

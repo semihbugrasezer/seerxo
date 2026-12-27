@@ -1208,6 +1208,9 @@ async function runBatchCommand(subArgs) {
   if (!source || source.startsWith("--")) {
     return stop("Missing file: seerxo batch products.txt (one product per line, or a CSV with a \"product\" column)");
   }
+  if (subArgs.includes("--out") && !getFlagValue("out", subArgs)) {
+    return stop("--out needs a file name.");
+  }
   const target = getFlagValue("out", subArgs) || "seerxo-listings.csv";
 
   try {
