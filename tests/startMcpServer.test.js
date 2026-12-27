@@ -95,8 +95,16 @@ describe("startMcpServer", () => {
     // Wait for the async processing to finish
     await new Promise((resolve) => setTimeout(resolve, 50));
 
-    // processMcpMessage doesn't write anything to stdout/console for methods not recognized,
-    // so we'll just check if it buffers lines correctly by sending a tool list request
+    // An unknown request gets an error answer, so the client does not wait for ever
+    assert.strictEqual(JSON.parse(console.log.mock.calls[0].arguments[0]).error.code, -32601);
+    // A notification gets no answer, and ping gets an empty one
+    mockStdin.emit("data", '{"jsonrpc": "2.0", "method": "notifications/initialized"}\n');
+    mockStdin.emit("data", '{"jsonrpc": "2.0", "id": "p", "method": "ping"}\n');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    assert.strictEqual(console.log.mock.callCount(), 2);
+    assert.deepStrictEqual(JSON.parse(console.log.mock.calls[1].arguments[0]), { jsonrpc: "2.0", id: "p", result: {} });
+    console.log.mock.resetCalls();
+
     mockStdin.emit(
       "data",
       '{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}\n',

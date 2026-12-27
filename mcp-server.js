@@ -17,6 +17,7 @@ import {
   runBatch,
   writtenProducts,
 } from "./src/batch.js";
+import { closestCommand, commandHelp, usageText } from "./src/help.js";
 import { LISTING_TOOLS, MCP_TOOLS } from "./src/mcp/tools.js";
 import {
   formatListing,
@@ -86,6 +87,7 @@ const SUPPORTED_MCP_PROTOCOL_VERSIONS = new Set([
   "2025-03-26",
   "2024-11-05",
 ]);
+const NOT_SIGNED_IN = 'You are not signed in. Run "seerxo login" first.';
 const UNEXPECTED_TOKEN_REGEX = /Unexpected token/;
 const shouldSkipLiveQuota = () => process.env.SEERXO_SKIP_LIVE_QUOTA === "1";
 
@@ -163,18 +165,15 @@ function syncApiKeyState() {
 }
 
 function printStatus() {
-  const keyState = hasValidApiKey
-    ? "✔ configured"
-    : `✖ missing or invalid (expected keyId.secret with secret >= ${MIN_API_KEY_SECRET_LENGTH} chars)`;
-
-  console.log(
-    "\n" +
-      chalk.bold("Status:") +
-      "\n" +
-      `  Email : ${userEmail || chalk.red("missing")}\n` +
-      `  Host  : ${apiHost || chalk.red("missing")}\n` +
-      `  Key   : ${keyState}\n`,
-  );
+  const signedIn = Boolean(userEmail && hasValidApiKey);
+  const lines = [`Account  ${userEmail || "not signed in"}`];
+  if (signedIn) lines.push("API key  saved");
+  else if (rawApiKey && !hasValidApiKey) {
+    lines.push(`API key  not valid (expected keyId.secret, secret of at least ${MIN_API_KEY_SECRET_LENGTH} characters)`);
+  } else if (userEmail) lines.push("API key  missing");
+  lines.push(`Server   ${apiHost}`);
+  if (!signedIn) lines.push("", NOT_SIGNED_IN);
+  console.log(`\n${lines.join("\n")}\n`);
 }
 
 function clearCliScreen() {
@@ -261,10 +260,10 @@ function renderQuotaPanel(
 
 async function fetchQuota() {
   if (!userEmail) {
-    throw new Error('Email is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
   if (!apiKeyHeader || !apiKeySecret) {
-    throw new Error('API key is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
 
   const payload = {};
@@ -453,78 +452,38 @@ export const fetchJson = async (url, options = {}) => {
   return data || {};
 };
 
-const printUsage = () => {
-  console.log(
-    `seerxo ${clientVersion}\n\n` +
-      `Commands:\n` +
-      `  seerxo login [--email you@example.com --host https://api.seerxo.com]\n` +
-      `  seerxo logout\n` +
-      `  seerxo configure [--email you@example.com --api-key keyId.secret --host https://api.seerxo.com]\n` +
-      `  seerxo quota        # show remaining credits\n` +
-      `  seerxo generate --product \"...\" [--category \"...\"] [--json]\n` +
-      `  seerxo batch products.txt [--out listings.csv] [--category \"...\"] [--yes]   # one listing per line of the file\n` +
-      `  seerxo analyze  --title \"...\" [--tags \"a,b,c\" --description \"...\" --product \"...\"] [--json]\n` +
-      `  seerxo optimize --title \"...\" [--tags \"a,b,c\" --description \"...\" --product \"...\"] [--mode full|title_only|description_only|tags_only] [--json]\n` +
-      `  seerxo keywords --seed \"ceramic mug\" [--title \"...\" --tags \"a,b,c\"] [--json]\n` +
-      `  seerxo skill add|remove|path [--project]   # Claude Code skill\n` +
-      `  seerxo update|upgrade   # update CLI to latest\n` +
-      `  seerxo --help           # show this message\n` +
-      `  seerxo --version        # show version\n\n` +
-      `MCP stdio server (Claude/OpenAI):\n` +
-      `  seerxo (no args, non-TTY)      # JSON-RPC only\n`,
-  );
-};
+const printUsage = () => console.log(usageText(clientVersion));
+
+const accent = chalk.hex("#17936c");
+
+const interactiveCommands = () =>
+  [
+    ["generate", "Write a listing, one question at a time"],
+    ["quota", "Show the credits you have left"],
+    ["status", "Show who is signed in"],
+    ["login", "Sign in with your browser"],
+    ["logout", "Remove the saved sign-in from this computer"],
+    ["configure", "Set the email and API key by hand"],
+    ["clear", "Clear the screen"],
+    ["help", "Show these commands"],
+    ["quit", "Leave"],
+  ]
+    .map(([name, what]) => `  ${accent(name.padEnd(11))}${chalk.gray(what)}`)
+    .join("\n");
 
 const printCliBanner = () => {
-  const width = Math.min(process.stdout.columns || 80, 73);
-
-  const header =
-    chalk.cyanBright.bold("SEERXO") +
-    chalk.gray(" • Etsy SEO Agent • ") +
-    chalk.gray(`v${clientVersion}`);
-
-  const body = [
-    header,
-    chalk.gray("Describe your Etsy product → get title, description & tags."),
-    "",
-    chalk.bold("🧪 Interactive mode (help for all commands)"),
-    chalk.white("• Type a short description of your product"),
-    chalk.white('• Add a category with "|" (pipe) if you want'),
-    chalk.cyan("  Boho bedroom wall art set | Wall Art"),
-    "",
-    chalk.bold("💡 Tip"),
-    chalk.cyan("  Minimalist nursery wall art in black & white line art."),
-    chalk.cyan("  Set of 3 abstract line art prints | Wall Art"),
-    "",
-    chalk.bold("Quick commands"),
-    `${chalk.cyan("help")}       ${chalk.gray("Show commands")}`,
-    `${chalk.cyan("clear")}      ${chalk.gray("Clear the screen")}`,
-    `${chalk.cyan("status")}     ${chalk.gray("Show config & key state")}`,
-    `${chalk.cyan("quota")}      ${chalk.gray("Show remaining credits")}`,
-    `${chalk.cyan("login")}      ${chalk.gray("Open approval link to sign in")}`,
-    `${chalk.cyan("logout")}     ${chalk.gray("Clear saved local credentials")}`,
-    `${chalk.cyan("configure")}  ${chalk.gray("Set email & API key")}`,
-    `${chalk.cyan("generate")}   ${chalk.gray("Guided prompt (product/category)")}`,
-    `${chalk.cyan("quit")}       ${chalk.gray("Exit interactive mode")}`,
-    "",
-    chalk.gray(
-      "  analyze / optimize / keywords take flags — run them from your shell,",
-    ),
-    chalk.gray(
-      '  e.g. seerxo analyze --title "..." --tags "a,b" (see: seerxo help)',
-    ),
-  ].join("\n");
-
   console.log(
-    boxen(body, {
-      padding: { top: 1, bottom: 1, left: 2, right: 2 },
-      margin: { top: 0, bottom: 1, left: 0, right: 0 },
-      borderStyle: "round",
-      borderColor: "cyan",
-      title: "SEERXO",
-      titleAlignment: "center",
-      width,
-    }),
+    [
+      "",
+      `${accent.bold("Seerxo")} ${chalk.gray(clientVersion)}`,
+      "Describe a product and get an Etsy title, description and 13 tags.",
+      "",
+      chalk.gray("Example, with an optional category after |"),
+      "  ceramic mug, speckled cream glaze, 12oz | Home & Living",
+      "",
+      chalk.gray('Type "help" for commands, "quit" to leave.'),
+      "",
+    ].join("\n"),
   );
 };
 
@@ -753,7 +712,7 @@ const runLoginCommand = async (extraArgs = [], options = {}) => {
     const safeApprovalUrl = isSafeHttpUrl(approvalUrl) ? approvalUrl : null;
 
     console.log("\nOpen this link in your browser to approve CLI login:\n");
-    console.log(chalk.cyan(safeApprovalUrl || "(invalid approval URL)"));
+    console.log(accent(safeApprovalUrl || "(invalid approval URL)"));
     console.log("");
     if (safeApprovalUrl) {
       openUrlInBrowser(safeApprovalUrl);
@@ -781,8 +740,8 @@ const runLoginCommand = async (extraArgs = [], options = {}) => {
           host: resolvedHost,
         });
 
-        console.log(`Login approved. Credentials saved to ${CONFIG_PATH}.`);
-        console.log('You can now run "seerxo" in Claude Desktop.');
+        console.log(`Login approved${poll.email ? ` for ${poll.email}` : ""}. Credentials saved to ${CONFIG_PATH}.`);
+        console.log('Next: seerxo generate --product "what you sell"');
         return;
       }
 
@@ -819,10 +778,10 @@ const pendingGenerations = new Map(); // the same request sent twice at once is 
 
 async function generateEtsySEO(productName, category = "") {
   if (!userEmail) {
-    throw new Error('Email is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
   if (!apiKeyHeader || !apiKeySecret) {
-    throw new Error('API key is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
 
   const payload = {
@@ -899,7 +858,7 @@ async function generateEtsySEO(productName, category = "") {
 // live server-side; tools wrap them 1:1.
 export async function callSeerxoV1(pathname, payload) {
   if (!apiKeyHeader || !apiKeySecret) {
-    throw new Error('API key is not set. Run "seerxo configure" first.');
+    throw new Error(NOT_SIGNED_IN);
   }
 
   const { signature, timestamp } = generateSignature(payload);
@@ -985,9 +944,9 @@ async function promptLoginIfNecessary() {
     } else {
       console.log(
         "\nYou can run " +
-          chalk.cyan("seerxo login") +
+          accent("seerxo login") +
           " or " +
-          chalk.cyan("seerxo configure") +
+          accent("seerxo configure") +
           " later.",
       );
     }
@@ -1011,7 +970,7 @@ export async function startInteractiveShell() {
 
   const promptLabel =
     chalk.gray("[") +
-    chalk.cyanBright("seerxo") +
+    accent("seerxo") +
     chalk.gray("]") +
     " " +
     chalk.gray("› ");
@@ -1030,7 +989,7 @@ export async function startInteractiveShell() {
           rl.close();
           rl.closed = true;
         }
-        console.log("Bye 👋");
+        console.log("Bye.");
         return;
       }
 
@@ -1069,7 +1028,7 @@ export async function startInteractiveShell() {
       ) {
         const command = cmd === "audit" ? "analyze" : cmd;
         console.log(
-          `\n${chalk.cyan(command)} takes flags, so run it from your shell instead of this prompt, e.g.\n` +
+          `\n${accent(command)} takes flags, so run it from your shell instead of this prompt, e.g.\n` +
             (command === "keywords"
               ? chalk.gray(`  seerxo keywords --seed "ceramic mug"`)
               : chalk.gray(
@@ -1082,22 +1041,10 @@ export async function startInteractiveShell() {
 
       if (cmd === "help") {
         console.log(
-          "\n" +
-            chalk.bold("Commands") +
-            "\n" +
-            chalk.gray('  (prefix with "/" if you prefer, e.g. "/status")') +
-            "\n" +
-            `  ${chalk.cyan("help")}       ${chalk.gray("Show this help")}\n` +
-            `  ${chalk.cyan("clear")}      ${chalk.gray("Clear the screen")}\n` +
-            `  ${chalk.cyan("status")}     ${chalk.gray("Show config & key state")}\n` +
-            `  ${chalk.cyan("quota")}      ${chalk.gray("Show remaining credits")}\n` +
-            `  ${chalk.cyan("login")}      ${chalk.gray("Open approval link to sign in")}\n` +
-            `  ${chalk.cyan("logout")}     ${chalk.gray("Clear saved local credentials")}\n` +
-            `  ${chalk.cyan("configure")}  ${chalk.gray("Manual email + API key setup")}\n` +
-            `  ${chalk.cyan("generate")}   ${chalk.gray(
-              "Guided prompt for product + category",
-            )}\n` +
-            `  ${chalk.cyan("quit")}       ${chalk.gray("Exit interactive mode")}\n`,
+          `\n${interactiveCommands()}\n\n` +
+            chalk.gray(
+              "  Outside this prompt there are more: seerxo --help\n",
+            ),
         );
         continue;
       }
@@ -1328,9 +1275,17 @@ async function runListingCommand(sub, subArgs) {
 export async function handleCli(subArgs) {
   const sub = normalizeCommandName(subArgs[0]);
 
-  if (!sub || sub === "--help" || sub === "-h" || sub === "help") {
-    printCliBanner();
-    printUsage();
+  const isHelpFlag = (arg) => arg === "--help" || arg === "-h";
+  if (!sub || isHelpFlag(sub) || sub === "help") {
+    const help = sub === "help" && commandHelp(normalizeCommandName(subArgs[1]));
+    if (help) console.log(help);
+    else printUsage();
+    return;
+  }
+
+  // Before any command runs: "logout --help" must not sign anybody out.
+  if (subArgs.slice(1).some(isHelpFlag) && commandHelp(sub)) {
+    console.log(commandHelp(sub));
     return;
   }
 
@@ -1396,8 +1351,11 @@ export async function handleCli(subArgs) {
     return;
   }
 
-  console.error(`[seerxo] Unknown command: ${sub}`);
-  printUsage();
+  const meant = closestCommand(sub);
+  console.error(
+    `[seerxo] Unknown command: ${sub}${meant ? `. Did you mean "seerxo ${meant}"?` : ""}`,
+  );
+  console.error('Run "seerxo --help" to see all commands.');
   process.exitCode = 1;
 }
 
@@ -1579,6 +1537,9 @@ const mcpHandlers = {
       }),
     );
   },
+  ping: async (request) => {
+    console.log(JSON.stringify({ jsonrpc: "2.0", id: request.id, result: {} }));
+  },
   "tools/list": async (request) => {
     console.log(
       JSON.stringify({
@@ -1604,6 +1565,15 @@ async function processMcpMessage(line) {
       : undefined;
     if (handler) {
       await handler(request);
+    } else if (request?.id !== undefined && typeof request.method === "string") {
+      // A request without an answer leaves the client waiting. Notifications have no id and get none.
+      console.log(
+        JSON.stringify({
+          jsonrpc: "2.0",
+          id: request.id,
+          error: { code: -32601, message: `Method not found: ${request.method}` },
+        }),
+      );
     }
   } catch (error) {
     if (
