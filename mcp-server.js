@@ -11,6 +11,12 @@ import { execFileSync } from "node:child_process";
 import chalk from "chalk";
 import open from "open";
 import { DEFAULT_HOST, normalizeHost } from "./utils.js";
+import {
+  CSV_HEADER,
+  readProducts,
+  runBatch,
+  writtenProducts,
+} from "./src/batch.js";
 import { LISTING_TOOLS, MCP_TOOLS } from "./src/mcp/tools.js";
 import {
   formatListing,
@@ -454,6 +460,7 @@ const printUsage = () => {
       `  seerxo configure [--email you@example.com --api-key keyId.secret --host https://api.seerxo.com]\n` +
       `  seerxo quota        # show remaining credits\n` +
       `  seerxo generate --product \"...\" [--category \"...\"] [--json]\n` +
+      `  seerxo batch products.txt [--out listings.csv] [--category \"...\"] [--yes]   # one listing per line of the file\n` +
       `  seerxo analyze  --title \"...\" [--tags \"a,b,c\" --description \"...\" --product \"...\"] [--json]\n` +
       `  seerxo optimize --title \"...\" [--tags \"a,b,c\" --description \"...\" --product \"...\"] [--mode full|title_only|description_only|tags_only] [--json]\n` +
       `  seerxo keywords --seed \"ceramic mug\" [--title \"...\" --tags \"a,b,c\"] [--json]\n` +
@@ -1183,6 +1190,81 @@ async function runGenerateCommand(subArgs) {
   }
 }
 
+const readIfThere = async (file) => {
+  try {
+    return await fsPromises.readFile(file, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return "";
+    throw error;
+  }
+};
+
+async function runBatchCommand(subArgs) {
+  const stop = (message) => {
+    console.error(message);
+    process.exitCode = 1;
+  };
+  const source = subArgs[1];
+  if (!source || source.startsWith("--")) {
+    return stop("Missing file: seerxo batch products.txt (one product per line, or a CSV with a \"product\" column)");
+  }
+  const target = getFlagValue("out", subArgs) || "seerxo-listings.csv";
+
+  try {
+    if (path.resolve(source) === path.resolve(target)) {
+      return stop("--out must be another file than the list of products.");
+    }
+    const all = readProducts(
+      await fsPromises.readFile(source, "utf8"),
+      getFlagValue("category", subArgs) || "",
+    );
+    const existing = await readIfThere(target);
+    let written;
+    try {
+      written = writtenProducts(existing);
+    } catch (error) {
+      return stop(`${target} ${error.message}`);
+    }
+    const products = all.filter(({ product }) => !written.has(product));
+    if (products.length === 0) {
+      console.log(all.length ? `Nothing to do: all ${all.length} products are in ${target}.` : `No products in ${source}.`);
+      return;
+    }
+
+    const { remaining } = (await fetchQuota()) || {};
+    console.log(
+      `${products.length} listings, 1 credit each${typeof remaining === "number" ? ` (you have ${remaining})` : ""}. They are saved in ${target}.` +
+        (all.length > products.length ? ` ${all.length - products.length} were already there.` : ""),
+    );
+    if (!subArgs.includes("--yes")) {
+      if (!process.stdin.isTTY) return stop("Add --yes to start without a question.");
+      const prompt = readline.createInterface({ input, output });
+      const answer = (await prompt.question("Start? [y/N] ")).trim().toLowerCase();
+      prompt.close();
+      if (answer !== "y" && answer !== "yes") return;
+    }
+
+    if (!existing.trim()) await fsPromises.writeFile(target, CSV_HEADER);
+    else if (!existing.endsWith("\n")) await fsPromises.appendFile(target, "\n");
+    const result = await runBatch(products, {
+      generate: ({ product, category }) => generateEtsySEO(product, category),
+      save: (line) => fsPromises.appendFile(target, line),
+      report: ({ index, item, listing, error }) => {
+        const place = `[${index + 1}/${products.length}]`;
+        if (error) console.error(`${place} ${item.product}: ${error.message}`);
+        else console.log(`${place} ${listing.title}`);
+      },
+    });
+    console.log(
+      `${result.written} saved in ${target}${result.failed ? `, ${result.failed} failed` : ""}.` +
+        (result.stopped || result.failed ? " Run the same command again for the rest; saved listings are not paid for twice." : ""),
+    );
+    if (result.failed) process.exitCode = 1;
+  } catch (error) {
+    stop(error.code === "ENOENT" ? `File not found: ${error.path}` : error.message || "Batch failed");
+  }
+}
+
 async function runListingCommand(sub, subArgs) {
   const flag = (name) => getFlagValue(name, subArgs) || undefined;
   const rawTags = flag("tags");
@@ -1283,6 +1365,11 @@ export async function handleCli(subArgs) {
 
   if (sub === "generate") {
     await runGenerateCommand(subArgs);
+    return;
+  }
+
+  if (sub === "batch") {
+    await runBatchCommand(subArgs);
     return;
   }
 
