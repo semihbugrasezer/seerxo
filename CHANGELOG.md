@@ -1,3 +1,9 @@
+# [1.17.0](https://github.com/semihbugrasezer/seerxo/compare/v1.16.0...v1.17.0) (2026-12-27)
+
+### Features
+
+* **cli:** add help for each command and answer every MCP request ([#180](https://github.com/semihbugrasezer/seerxo/issues/180)) ([80826e5](https://github.com/semihbugrasezer/seerxo/commit/80826e580082c7236e8168467ebb82cd9cd1c5f8))
+
 # [1.16.0](https://github.com/semihbugrasezer/seerxo/compare/v1.15.1...v1.16.0) (2026-12-27)
 
 ### Features
