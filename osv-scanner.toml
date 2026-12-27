@@ -1,20 +1,11 @@
 [[PackageOverrides]]
-name = "undici"
-version = "6.29.0"
+name = "tar"
+version = "7.5.22"
 ecosystem = "npm"
 group = "dev"
 vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "Dev-only, bundled inside npm@11.21.1 (node-gyp) used by semantic-release at release time; bundled deps cannot be overridden. Drop when npm 11.x ships undici >=6.29.1."
-
-[[PackageOverrides]]
-name = "minimatch"
-version = "10.2.5"
-ecosystem = "npm"
-group = "dev"
-vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "Dev-only, bundled inside npm@11.21.1 used by semantic-release; bundled deps cannot be overridden (GHSA-g3hv-75wg-m249)."
+effectiveUntil = 2027-01-31
+reason = "Dev-only, bundled inside npm@12.2.3 used by semantic-release at release time; bundled deps cannot be overridden (npm 12.2.3 is the latest release and still bundles tar 7; most fixes are only in tar 8). Drop when npm ships fixed versions."
 
 [[PackageOverrides]]
 name = "glob"
@@ -22,14 +13,32 @@ version = "13.0.6"
 ecosystem = "npm"
 group = "dev"
 vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "Dev-only, bundled inside npm@11.21.1 used by semantic-release; bundled deps cannot be overridden and npm 11 pins glob ^13 (fix is 14.0.2, GHSA-3g3m-2fjr-6pw4)."
+effectiveUntil = 2027-01-31
+reason = "Dev-only, bundled inside npm@12.2.3 used by semantic-release at release time; bundled deps cannot be overridden (fixed only in a newer glob major). Drop when npm ships fixed versions."
 
 [[PackageOverrides]]
-name = "ip-address"
-version = "10.7.2"
+name = "minimatch"
+version = "10.2.5"
 ecosystem = "npm"
 group = "dev"
 vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "Dev-only, bundled inside npm@11.21.1 used by semantic-release; bundled deps cannot be overridden (GHSA-rxp7-6hxx-x8q5)."
+effectiveUntil = 2027-01-31
+reason = "Dev-only, bundled inside npm@12.2.3 used by semantic-release at release time; bundled deps cannot be overridden (npm 12.2.3 still bundles this version). Drop when npm ships fixed versions."
+
+[[PackageOverrides]]
+name = "promzard"
+version = "4.0.0"
+ecosystem = "npm"
+group = "dev"
+vulnerability.ignore = true
+effectiveUntil = 2027-01-31
+reason = "Dev-only, bundled inside npm@12.2.3 used by semantic-release at release time; bundled deps cannot be overridden (no newer promzard release exists). Drop when npm ships fixed versions."
+
+[[PackageOverrides]]
+name = "postcss-selector-parser"
+version = "7.1.6"
+ecosystem = "npm"
+group = "dev"
+vulnerability.ignore = true
+effectiveUntil = 2027-01-31
+reason = "Dev-only, bundled inside npm@12.2.3 used by semantic-release at release time; bundled deps cannot be overridden (npm 12.2.3 still bundles this version). Drop when npm ships fixed versions."
