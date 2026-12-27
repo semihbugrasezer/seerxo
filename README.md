@@ -35,19 +35,20 @@ seerxo generate --product "handmade ceramic coffee mug, speckled glaze, 12oz"
 **You get:**
 
 ```
-TITLE   Handmade Ceramic Coffee Mug | Artisan Pottery | Unique Kitchen Gift | Microwave Safe
+Title
+Ceramic Coffee Mug, Speckled Glaze Stoneware Cup, 12oz
 
-TAGS    handmade mug · ceramic coffee cup · pottery mug · artisan mug · unique gift
-        coffee lover gift · handcrafted · kitchen decor · tea cup · housewarming gift
-        birthday present · ceramic pottery · handmade gift
+Description
+This handmade ceramic coffee mug has a speckled glaze and holds 12oz, enough for
+a full morning coffee. …
 
-DESCRIPTION
-Elevate your morning coffee ritual with this beautifully handcrafted ceramic mug.
-Each piece is lovingly made by skilled artisans, ensuring no two mugs are exactly
-alike. Featuring a comfortable ergonomic handle and smooth glazed finish. …
+Tags (13)
+pottery mug, speckled mug, coffee lover gift, handmade tea cup, …
 
-+ 2 A/B title variants · Etsy attributes · target keywords · shipping tip · cross-sell idea
+Other titles to try · Etsy attributes · Written for these searches · Shipping tip · Goes well with
 ```
+
+The wording differs on every run. Text is printed without borders, so you can copy it straight into Etsy.
 
 Every field respects Etsy's rules out of the box: title ≤140 chars, exactly 13 tags,
 each tag ≤20 chars, lowercase, no duplicates.

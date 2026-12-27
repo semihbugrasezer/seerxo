@@ -13,6 +13,8 @@ import open from "open";
 import { DEFAULT_HOST, normalizeHost } from "./utils.js";
 import { LISTING_TOOLS, MCP_TOOLS } from "./src/mcp/tools.js";
 import {
+  formatListing,
+  toTerminalText,
   formatAnalyzeResult,
   formatKeywordsResult,
   formatOptimizeResult,
@@ -801,7 +803,7 @@ export function generateSignature(payload, timestampValue = Date.now()) {
   return { signature, timestamp };
 }
 
-const seoCache = new Map();
+const pendingGenerations = new Map(); // the same request sent twice at once is made only once
 
 async function generateEtsySEO(productName, category = "") {
   if (!userEmail) {
@@ -811,19 +813,18 @@ async function generateEtsySEO(productName, category = "") {
     throw new Error('API key is not set. Run "seerxo configure" first.');
   }
 
-  const cacheKey = `${productName.trim().toLowerCase()}|${(category || "").trim().toLowerCase()}`;
-  if (seoCache.has(cacheKey)) {
-    return await seoCache.get(cacheKey);
+  const payload = {
+    product_name: productName,
+    category: category?.trim() || "General", // the API refuses an empty category
+    email: userEmail,
+  };
+  const cacheKey = JSON.stringify([getGenerateEndpoint(), apiKeyHeader, payload]);
+  if (pendingGenerations.has(cacheKey)) {
+    return await pendingGenerations.get(cacheKey);
   }
 
   const promise = (async () => {
     try {
-      const payload = {
-        product_name: productName,
-        category: category || "",
-        email: userEmail,
-      };
-
       const { signature, timestamp } = generateSignature(payload);
 
       const data = await fetchJson(getGenerateEndpoint(), {
@@ -851,7 +852,6 @@ async function generateEtsySEO(productName, category = "") {
         usage: data.usage,
       };
     } catch (error) {
-      seoCache.delete(cacheKey);
       const paymentLink =
         error.payload?.upgrade?.paymentLink ||
         error.payload?.paymentLink ||
@@ -875,11 +875,12 @@ async function generateEtsySEO(productName, category = "") {
     }
   })();
 
-  seoCache.set(cacheKey, promise);
-
-  const result = await promise;
-  seoCache.set(cacheKey, result);
-  return result;
+  pendingGenerations.set(cacheKey, promise);
+  try {
+    return await promise;
+  } finally {
+    pendingGenerations.delete(cacheKey);
+  }
 }
 
 // Shared caller for the versioned REST API (/v1/*). The response contracts
@@ -981,32 +982,13 @@ async function promptLoginIfNecessary() {
   }
 }
 
+// Listings are printed without a box and without our own line breaks, so that copied text pastes cleanly into Etsy.
 function printSeoResult(productName, result) {
-  console.log(
-    boxen(
-      [
-        chalk.bold(`✅ Etsy SEO for "${productName}"`),
-        result.usage
-          ? renderQuotaPanel(result.usage, { title: "Credits", compact: true })
-          : "",
-        "",
-        chalk.bold("Title:"),
-        result.title,
-        "",
-        chalk.bold("Description:"),
-        result.description,
-        "",
-        chalk.bold("Tags:"),
-        result.tags.join(", "),
-      ].join("\n"),
-      {
-        padding: 1,
-        borderColor: "cyan",
-        borderStyle: "round",
-        title: "seerxo",
-      },
-    ),
-  );
+  console.log(`\n${formatListing(productName, result, chalk.bold)}\n`);
+  if (result.usage) {
+    const { headline, detail } = buildQuotaSummary(result.usage);
+    console.log(chalk.gray(`${headline} (${detail})\n`));
+  }
 }
 
 export async function startInteractiveShell() {
@@ -1246,14 +1228,7 @@ async function runListingCommand(sub, subArgs) {
         : sub === "optimize"
           ? formatOptimizeResult(data)
           : formatKeywordsResult(data);
-    console.log(
-      boxen(text, {
-        padding: 1,
-        borderColor: "cyan",
-        borderStyle: "round",
-        title: "seerxo",
-      }),
-    );
+    console.log(`\n${toTerminalText(text, chalk.bold)}\n`);
   } catch (error) {
     console.error(error.message || `${sub} failed`);
     process.exitCode = 1;
@@ -1359,7 +1334,7 @@ async function handleGenerateEtsySeo(toolArgs) {
     content: [
       {
         type: "text",
-        text: `# Etsy SEO Results for "${toolArgs.product_name}"\n\n## 📝 SEO Title\n${result.title}\n\n## 📄 Product Description\n${result.description}\n\n## 🏷️ Tags (13)\n${result.tags.join(", ")}${usageInfo}`,
+        text: `# Etsy SEO Results for "${toolArgs.product_name}"\n\n## 📝 SEO Title\n${result.title}\n\n## 📄 Product Description\n${result.description}\n\n## 🏷️ Tags (${result.tags.length})\n${result.tags.join(", ")}${usageInfo}`,
       },
     ],
     structuredContent: {
