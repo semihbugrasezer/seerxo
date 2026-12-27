@@ -1,3 +1,9 @@
+# [1.16.0](https://github.com/semihbugrasezer/seerxo/compare/v1.15.1...v1.16.0) (2026-12-27)
+
+### Features
+
+* **login:** show the code that the approval page shows ([#178](https://github.com/semihbugrasezer/seerxo/issues/178)) ([256cf61](https://github.com/semihbugrasezer/seerxo/commit/256cf613dca0450fd2a1acc3cbb3e471cd2bea87))
+
 ## [1.15.1](https://github.com/semihbugrasezer/seerxo/compare/v1.15.0...v1.15.1) (2026-12-27)
 
 ### Bug Fixes
