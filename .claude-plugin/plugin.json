@@ -1,7 +1,6 @@
 {
   "name": "seerxo",
   "description": "Generate, audit, optimize, and research Etsy listings with Seerxo in Claude Code.",
-  "version": "1.0.0",
   "author": {
     "name": "Seerxo"
   },
