@@ -204,11 +204,13 @@ export function buildQuotaSummary(usage = {}) {
     remaining = Math.max(0, Number(remainingRaw));
   }
 
+  const purchased = Math.max(0, Number(usage.purchased) || 0); // included in remaining
+
   let current = 0;
   if (Number.isFinite(Number(usedRaw))) {
     current = Math.max(0, Number(usedRaw));
   } else if (hasFiniteLimit && remaining !== null) {
-    current = Math.max(0, limit - remaining);
+    current = Math.max(0, limit - (remaining - purchased));
   }
 
   if (hasFiniteLimit && remaining !== null) {
@@ -217,7 +219,7 @@ export function buildQuotaSummary(usage = {}) {
         remaining === 0
           ? "No credits left"
           : `${remaining} credit${remaining === 1 ? "" : "s"} left`,
-      detail: `${current}/${limit} used`,
+      detail: `${current}/${limit} used${purchased ? `, ${purchased} purchased` : ""}`,
       tone: remaining === 0 ? "danger" : remaining <= 2 ? "warning" : "info",
     };
   }
@@ -1409,13 +1411,13 @@ async function handleGenerateEtsySeo(toolArgs) {
     throw new Error("Invalid argument: category must be a string");
   }
 
-  const result = await generateEtsySEO(
+  const { usage, ...listing } = await generateEtsySEO(
     toolArgs.product_name,
     toolArgs.category || "",
   );
-  const usageInfo = result.usage
+  const usageInfo = usage
     ? (() => {
-        const summary = buildQuotaSummary(result.usage);
+        const summary = buildQuotaSummary(usage);
         return `\n\n---\n**Credits:** ${summary.headline} (${summary.detail})`;
       })()
     : "";
@@ -1424,14 +1426,12 @@ async function handleGenerateEtsySeo(toolArgs) {
     content: [
       {
         type: "text",
-        text: `# Etsy SEO Results for "${toolArgs.product_name}"\n\n## 📝 SEO Title\n${result.title}\n\n## 📄 Product Description\n${result.description}\n\n## 🏷️ Tags (${result.tags.length})\n${result.tags.join(", ")}${usageInfo}`,
+        text: `${formatListing(toolArgs.product_name, listing, (heading) => `## ${heading}`)}${usageInfo}`,
       },
     ],
     structuredContent: {
-      title: result.title,
-      description: result.description,
-      tags: result.tags,
-      ...(result.usage ? { usage: result.usage } : {}),
+      ...listing,
+      ...(usage ? { usage } : {}),
     },
   };
 }
@@ -1480,8 +1480,10 @@ async function handleAnalyzeOrOptimizeListing(name, toolArgs) {
 
 async function handleQuota() {
   const quota = await fetchQuota();
+  if (!quota) throw new Error("Seerxo did not return the credits.");
+  const { headline, detail } = buildQuotaSummary(quota);
   return {
-    content: [{ type: "text", text: JSON.stringify(quota, null, 2) }],
+    content: [{ type: "text", text: `${headline} (${detail}, ${quota.tier || "free"} plan)` }],
     structuredContent: quota,
   };
 }
@@ -1502,25 +1504,35 @@ async function handleMcpToolCall(request) {
   }
 
   let result;
-  switch (name) {
-    case "generate_etsy_seo":
-      result = await handleGenerateEtsySeo(toolArgs);
-      break;
-    case "seerxo_suggest_keywords":
-      result = await handleSuggestKeywords(toolArgs);
-      break;
-    case "seerxo_analyze_listing":
-    case "seerxo_optimize_listing":
-      result = await handleAnalyzeOrOptimizeListing(name, toolArgs);
-      break;
-    case "seerxo_quota":
-      result = await handleQuota();
-      break;
-    default:
-      throw new Error(`Unknown tool: ${name}`);
+  // A failed tool is an answer the assistant can read and pass on, such as "no credits left", not a protocol error.
+  try {
+    result = await runTool(name, toolArgs);
+  } catch (error) {
+    console.error("[seerxo] Tool failed:", error);
+    const link = error.payload?.paymentLink;
+    result = {
+      content: [{ type: "text", text: [error.message, isSafeHttpUrl(link) && link].filter(Boolean).join("\n") }],
+      isError: true,
+    };
   }
 
   console.log(JSON.stringify({ jsonrpc: "2.0", id: request.id, result }));
+}
+
+async function runTool(name, toolArgs) {
+  switch (name) {
+    case "generate_etsy_seo":
+      return await handleGenerateEtsySeo(toolArgs);
+    case "seerxo_suggest_keywords":
+      return await handleSuggestKeywords(toolArgs);
+    case "seerxo_analyze_listing":
+    case "seerxo_optimize_listing":
+      return await handleAnalyzeOrOptimizeListing(name, toolArgs);
+    case "seerxo_quota":
+      return await handleQuota();
+    default:
+      throw new Error(`Unknown tool: ${name}`);
+  }
 }
 
 const mcpHandlers = {

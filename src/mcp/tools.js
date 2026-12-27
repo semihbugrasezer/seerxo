@@ -63,7 +63,7 @@ const WEAK_POINT_SCHEMA = {
 const AUDIT_OUTPUT_SCHEMA = {
   type: 'object',
   properties: {
-    scoringVersion: { type: 'string', const: 'etsy-guidance-2026-04-27' },
+    scoringVersion: { type: 'string', description: 'Version of the readiness rubric.' },
     scoreType: { type: 'string', const: 'listing_readiness' },
     overallScore: { type: 'number', description: 'Deterministic Listing Readiness score from 0 to 100; not a rank or sales prediction.' },
     evaluatedAt: { type: 'string', format: 'date-time' },
@@ -99,16 +99,29 @@ const LISTING_OUTPUT_SCHEMA = {
   required: ['title', 'description', 'tags'],
 };
 
+const GENERATED_LISTING_SCHEMA = {
+  ...LISTING_OUTPUT_SCHEMA,
+  properties: {
+    ...LISTING_OUTPUT_SCHEMA.properties,
+    title_alternatives: { ...STRING_ARRAY_SCHEMA, description: 'Other titles to try.' },
+    features: { ...STRING_ARRAY_SCHEMA, description: 'Short selling points.' },
+    target_keywords: { ...STRING_ARRAY_SCHEMA, description: 'Searches the listing is written for.' },
+    suggested_attributes: { type: ['object', 'null'], description: 'Values for the Etsy attributes. Empty when the product text does not say.' },
+    cross_sell: { type: 'string', description: 'A product that goes well with it.' },
+    shipping_tip: { type: 'string', description: 'Shipping advice.' },
+  },
+};
+
 const GENERATE_TOOL = {
   name: 'generate_etsy_seo',
   title: 'Generate Etsy SEO Listing',
-  description: 'Generate a complete SEO-optimized Etsy listing with a title, description, and 13 tags from a product name and optional category.',
+  description: 'Write a complete Etsy listing: title, other titles to try, description, 13 tags, selling points and Etsy attributes. Uses 1 AI action. Only facts in product_name are used, so ask the seller for material, size, color or style, and who it is for when they are missing.',
   inputSchema: {
     type: 'object',
     properties: {
       product_name: {
         type: 'string',
-        description: 'Name of the product to optimize.',
+        description: 'What the product is, with every detail the seller gave, e.g. "ceramic coffee mug, stoneware, speckled cream glaze, 12oz, for tea lovers". At most 200 characters.',
       },
       category: {
         type: 'string',
@@ -117,7 +130,7 @@ const GENERATE_TOOL = {
     },
     required: ['product_name'],
   },
-  outputSchema: LISTING_OUTPUT_SCHEMA,
+  outputSchema: GENERATED_LISTING_SCHEMA,
   annotations: {
     title: 'Generate Etsy SEO Listing',
     readOnlyHint: false,
@@ -137,7 +150,8 @@ const QUOTA_TOOL = {
     properties: {
       current: { type: 'number', description: 'Generations used this month.' },
       limit: { type: 'number', description: 'Monthly generation limit.' },
-      remaining: { type: 'number', description: 'Generations remaining this month.' },
+      remaining: { type: 'number', description: 'AI actions left: this month plus purchased credits.' },
+      purchased: { type: 'number', description: 'Purchased credits left, when there are any.' },
       tier: { type: 'string', description: 'Seerxo account tier.' },
       usageByChannel: { type: 'object', description: 'Usage grouped by MCP and web.' },
     },
