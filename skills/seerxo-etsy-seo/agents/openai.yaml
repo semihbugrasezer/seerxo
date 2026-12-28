@@ -1,6 +1,6 @@
 interface:
   display_name: "Seerxo Etsy SEO"
-  short_description: "Generate, audit, and optimize Etsy listings"
+  short_description: "Write, check and improve Etsy listings"
   icon_small: "./assets/seerxo.svg"
   icon_large: "./assets/seerxo.svg"
   default_prompt: "Use $seerxo-etsy-seo to audit this Etsy listing and prioritize the highest-impact fixes."

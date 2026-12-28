@@ -100,11 +100,8 @@ same entitlement. Re-check current availability before giving plan-specific guid
 - [x] Read-only, destructive, idempotent, and open-world annotations.
 - [x] OAuth discovery, DCR, PKCE S256, refresh tokens, resource audience, and scopes.
 - [x] Rate limits, successful-action credit charging, retry idempotency, and audit logs.
-- [x] Publish the Smithery skill at `seerxo/etsy-seo` with the branded skill assets.
-- [x] Publish and scan the Smithery server against `https://api.seerxo.com/mcp`.
-- [x] Add the Smithery backlink and npm weekly-download badges to the repository README.
-- [x] Upload `assets/avatar.png` as the GitHub `seerxo` organization avatar; Smithery's
-  skill header reads `https://github.com/seerxo.png` rather than the skill icon metadata.
+- [ ] Smithery: the server and skill pages return 404 since December 2026. Publish them again or drop them.
+- [x] Upload `assets/avatar.png` as the GitHub `seerxo` organization avatar.
 - [x] Publish crawler-safe privacy, support, terms, and status pages.
 - [x] Prepare a password-based directory reviewer flow without MFA or email verification.
 - [x] Enable the reviewer account secrets in production, verify OAuth, and run every protected tool.
