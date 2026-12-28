@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.semihbugrasezer/seerxo",
   "title": "Seerxo",
-  "description": "Generate SEO-optimized Etsy listings \u2014 title, description, and 13 tags \u2014 from your AI assistant.",
+  "description": "Write, check and improve Etsy listings: title, description and 13 tags.",
   "repository": {
     "url": "https://github.com/semihbugrasezer/seerxo",
     "source": "github"
@@ -33,7 +33,7 @@
         },
         {
           "name": "SEERXO_API_KEY",
-          "description": "Optional API key from seerxo.com \u2014 omit to use the free tier set up via 'seerxo configure'.",
+          "description": "Optional Seerxo API key; omit when credentials were saved with 'seerxo login'.",
           "isRequired": false,
           "isSecret": true
         }

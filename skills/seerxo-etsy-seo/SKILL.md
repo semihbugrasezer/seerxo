@@ -16,7 +16,7 @@ the listing in the language Seerxo returned.
 1. Prefer the Seerxo MCP tools when they are connected. The remote Streamable HTTP
    endpoint is `https://api.seerxo.com/mcp`.
 2. Otherwise use the `seerxo` CLI and always request JSON output.
-3. If the user asks to connect, test, authenticate, or publish the remote server, read
+3. If the user asks to connect, test or authenticate the remote server, read
    [references/remote-mcp.md](references/remote-mcp.md) before answering.
 
 Do not call a paid tool speculatively or repeat a paid call only to get other wording.
@@ -78,7 +78,7 @@ seerxo generate --product "handmade ceramic coffee mug, speckled glaze, 12oz" --
 Present copy-paste-ready blocks in this order:
 
 1. **Title** — one line, at most 140 characters.
-2. **Alternative titles** — include A/B variants when returned.
+2. **Alternative titles** — include them when returned.
 3. **Tags (13)** — one comma-separated line; confirm every tag is at most 20 characters.
 4. **Description** — return the complete text.
 5. **Attributes**, **features**, **target keywords**, **shipping tip**, and **cross-sell**

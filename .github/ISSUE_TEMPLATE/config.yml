@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Account, billing or credits
+    url: https://www.seerxo.com/help
+    about: Get help without sharing account details in public.
+  - name: Security problem
+    url: https://github.com/semihbugrasezer/seerxo/blob/main/SECURITY.md
+    about: Please report it by email, not in an issue.
