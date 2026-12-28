@@ -1,3 +1,9 @@
+## [1.18.1](https://github.com/semihbugrasezer/seerxo/compare/v1.18.0...v1.18.1) (2026-12-28)
+
+### Bug Fixes
+
+* **package:** clearer README, package texts and contribution files ([#183](https://github.com/semihbugrasezer/seerxo/issues/183)) ([a3877d9](https://github.com/semihbugrasezer/seerxo/commit/a3877d946b3e870e0d88fc706b8e3a34613ffcc1))
+
 # [1.18.0](https://github.com/semihbugrasezer/seerxo/compare/v1.17.0...v1.18.0) (2026-12-28)
 
 ### Features
