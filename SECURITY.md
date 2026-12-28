@@ -2,12 +2,8 @@
 
 ## Supported Versions
 
-Security updates are provided for the latest released version of `seerxo`.
-
-| Version | Supported |
-| ------- | --------- |
-| 1.1.x   | Yes       |
-| < 1.1   | No        |
+Only the latest release of `seerxo` on npm gets security updates. Update with
+`npm install -g seerxo@latest`.
 
 ## Reporting a Vulnerability
 

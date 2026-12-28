@@ -1,0 +1,16 @@
+name: A listing could be better
+description: The text or tags are wrong, dull or claim something you did not say.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: What did you tell Seerxo about the product?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What did you get, and what is wrong with it?
+    validations:
+      required: true

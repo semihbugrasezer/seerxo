@@ -1,7 +1,7 @@
 {
   "name": "seerxo",
   "version": "1.18.0",
-  "description": "MCP server for AI-powered Etsy SEO generation. Use with Claude Desktop to generate optimized product titles, descriptions, and tags in seconds.",
+  "description": "Write, check and improve Etsy listings: title, description and 13 tags. Command line, MCP server and Claude Code skill.",
   "type": "module",
   "main": "./mcp-server.js",
   "exports": "./mcp-server.js",
@@ -27,7 +27,7 @@
     "seo",
     "ai",
     "claude",
-    "gemini",
+    "chatgpt",
     "product-optimization",
     "e-commerce",
     "content-generation"

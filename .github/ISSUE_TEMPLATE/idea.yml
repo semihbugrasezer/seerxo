@@ -1,0 +1,10 @@
+name: Idea
+description: Something Seerxo should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do, and what is in the way?
+    validations:
+      required: true
