@@ -1,3 +1,9 @@
+# [1.18.0](https://github.com/semihbugrasezer/seerxo/compare/v1.17.0...v1.18.0) (2026-12-28)
+
+### Features
+
+* **skill:** collect the product facts before writing, with the new logo ([#182](https://github.com/semihbugrasezer/seerxo/issues/182)) ([eef91d3](https://github.com/semihbugrasezer/seerxo/commit/eef91d3df5fe08c5dc5372842fef47d96d4a179d))
+
 # [1.17.0](https://github.com/semihbugrasezer/seerxo/compare/v1.16.0...v1.17.0) (2026-12-27)
 
 ### Features
