@@ -7,9 +7,15 @@ on:
 
 permissions: read-all
 
+# One release at a time, so two runs never publish the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
       id-token: write
@@ -54,15 +60,19 @@ jobs:
         # every npm release; clients like PulseMCP and Smithery index it.
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          LISTED=$(curl -s --retry 3 -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/io.github.semihbugrasezer%2Fseerxo/versions/$VERSION")
+          LISTED=$(curl -s --max-time 15 --retry 3 -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/io.github.semihbugrasezer%2Fseerxo/versions/$VERSION" || true)
           if [ "$LISTED" = "200" ]; then
             echo "The registry has $VERSION already."
             exit 0
           fi
+          if [ "$LISTED" != "404" ]; then
+            echo "The registry did not say whether it has $VERSION (status $LISTED)."
+            exit 1
+          fi
           # npm accepts a release first and shows it some minutes later. The registry refuses a version it cannot see there.
           for attempt in $(seq 1 60); do
-            if curl -sf -o /dev/null "https://registry.npmjs.org/seerxo/$VERSION"; then break; fi
-            if [ "$attempt" = "60" ]; then echo "npm does not show $VERSION after 20 minutes."; exit 1; fi
+            if curl -sf --max-time 10 -o /dev/null "https://registry.npmjs.org/seerxo/$VERSION"; then break; fi
+            if [ "$attempt" = "60" ]; then echo "npm does not show $VERSION after 20 minutes or more."; exit 1; fi
             sleep 20
           done
           curl -sL "https://api.github.com/repos/modelcontextprotocol/registry/releases/latest" \
