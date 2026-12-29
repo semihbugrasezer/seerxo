@@ -1,3 +1,9 @@
+# [1.19.0](https://github.com/semihbugrasezer/seerxo/compare/v1.18.1...v1.19.0) (2026-12-29)
+
+### Features
+
+* **generate:** show what buyers may still ask ([#184](https://github.com/semihbugrasezer/seerxo/issues/184)) ([4a21aed](https://github.com/semihbugrasezer/seerxo/commit/4a21aed858c629b2805bd786ae0fb995371e9dbc))
+
 ## [1.18.1](https://github.com/semihbugrasezer/seerxo/compare/v1.18.0...v1.18.1) (2026-12-28)
 
 ### Bug Fixes
