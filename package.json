@@ -62,9 +62,9 @@
   ],
   "devDependencies": {
     "@semantic-release/changelog": "^8.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.1",
-    "@semantic-release/git": "^11.0.0",
-    "@semantic-release/github": "^12.0.6",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
     "@semantic-release/npm": "^14.0.1",
     "@semantic-release/release-notes-generator": "^15.0.1",
     "esmock": "^2.7.6",
@@ -76,9 +76,6 @@
     "ip-address": "10.7.1",
     "@actions/http-client": {
       "undici": "^6.29.1"
-    },
-    "@semantic-release/github": {
-      "undici": "^7.30.1"
     }
   },
   "mcpName": "io.github.semihbugrasezer/seerxo"
