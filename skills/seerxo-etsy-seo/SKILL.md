@@ -84,6 +84,9 @@ Present copy-paste-ready blocks in this order:
 5. **Attributes**, **features**, **target keywords**, **shipping tip**, and **cross-sell**
    — include only fields returned by Seerxo.
 6. **AI actions remaining** — summarize `usage.remaining` and `usage.limit`.
+7. **Questions** — when `missing_details` is not empty, ask the user these questions. They are
+   not part of the listing. With the answers a new listing is fuller, but it uses 1 more AI
+   action: say so and ask first.
 
 Do not add, drop, deduplicate, or rewrite tags after generation.
 
