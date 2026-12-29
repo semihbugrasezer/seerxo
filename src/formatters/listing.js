@@ -83,6 +83,7 @@ export function formatListing(productName, listing, bold = (text) => text) {
     ['Written for these searches', list(listing.target_keywords).join(', ')],
     ['Shipping tip', listing.shipping_tip],
     ['Goes well with', listing.cross_sell],
+    ['Buyers may ask this. Add the answers to your product text for a fuller listing', list(listing.missing_details).join('\n')],
   ]
     .filter(([, body]) => body)
     .map(([heading, body]) => `${bold(heading)}\n${body}`)

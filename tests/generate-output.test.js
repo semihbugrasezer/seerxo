@@ -89,7 +89,8 @@ describe('formatListing', () => {
     const text = formatListing('candle', LISTING);
     assert.match(text, /material: Soy wax/);
     assert.match(text, /Selling points\nCalm evening scent/);
-    assert.ok(!/color|Goes well with/.test(text));
+    assert.ok(!/color|Goes well with|Buyers may ask/.test(text));
+    assert.match(formatListing('candle', { ...LISTING, missing_details: ['How long does it burn?'] }), /Buyers may ask this\..*\nHow long does it burn\?/);
     assert.ok(!/undefined|null/.test(formatListing('candle', { title: 'T', description: 'D', tags: [] })));
   });
 });

@@ -109,6 +109,7 @@ const GENERATED_LISTING_SCHEMA = {
     suggested_attributes: { type: ['object', 'null'], description: 'Values for the Etsy attributes. Empty when the product text does not say.' },
     cross_sell: { type: 'string', description: 'A product that goes well with it.' },
     shipping_tip: { type: 'string', description: 'Shipping advice.' },
+    missing_details: { ...STRING_ARRAY_SCHEMA, description: 'Questions for the seller about facts buyers need that product_name did not give. Not part of the listing.' },
   },
 };
 
