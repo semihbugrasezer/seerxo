@@ -1,6 +1,6 @@
 {
   "name": "seerxo",
-  "version": "1.19.0",
+  "version": "1.19.1",
   "description": "Write, check and improve Etsy listings: title, description and 13 tags. Command line, MCP server and Claude Code skill.",
   "type": "module",
   "main": "./mcp-server.js",

@@ -1,3 +1,9 @@
+## [1.19.1](https://github.com/semihbugrasezer/seerxo/compare/v1.19.0...v1.19.1) (2026-12-29)
+
+### Bug Fixes
+
+* **package:** say Etsy in the name shown by MCP directories ([#189](https://github.com/semihbugrasezer/seerxo/issues/189)) ([c8e8edf](https://github.com/semihbugrasezer/seerxo/commit/c8e8edf6b6f86b1577282a98bf94f9e1386ae88e))
+
 # [1.19.0](https://github.com/semihbugrasezer/seerxo/compare/v1.18.1...v1.19.0) (2026-12-29)
 
 ### Features
