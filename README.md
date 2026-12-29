@@ -91,7 +91,7 @@ for output that a script can read. `seerxo --help` lists every command.
 
 ## Claude and ChatGPT
 
-Seerxo runs a hosted MCP server, so there is nothing to install:
+Seerxo runs a hosted [MCP server for Etsy listings](https://www.seerxo.com/etsy-mcp-server), so there is nothing to install:
 
 ```
 https://api.seerxo.com/mcp
